@@ -1,6 +1,24 @@
 # Changelog
 
-## 3.0.0 (unreleased)
+## 3.1.1 (unreleased)
+
+* Requires eric-sse 3.0.1
+* The error handling contract runs with everything in Redis, as eric-sse 3.0.1 fixes laxertu/eric#53
+
+## 3.1.0 (2026-11-25)
+
+* BREAKING: `RedisStorage`, `RedisQueue`, `RedisQueueRepository` and `redis_channel_repository_builder` take
+  a `RedisConnection` (host, port, db) instead of a `redis.Redis` client, and default to a local Redis, database 0.
+  Credentials and TLS are not supported. Storages and queues with equal connection data share one client, so one
+  connection pool
+* BREAKING: `RedisQueueRepository` stores queues pickled instead of their ids: queues persisted by 3.0.0 are not
+  readable by 3.1.0
+* `RedisQueue` can be pickled: only its identity (connection data and queue id) is saved, messages stay in Redis
+* `wait_pop()` runs BLPOP on an async client instead of `pop()` in a worker thread: any number of streams can wait
+  at once, each holding a Redis connection while waiting. A message popped by a cancelled `wait_pop()` is put back
+  at the head of its queue
+
+## 3.0.0 (2026-11-22)
 
 * Requires eric-sse 3.0.0
 * BREAKING: `RedisConnectionRepository`, `RedisSSEChannelRepository`, `RedisListenerRepository`,
@@ -9,19 +27,16 @@
   error handlers) before `build()`
 * BREAKING: `BlockingRedisQueue` and `RedisSSEChannelBlockingQueuesRepository` removed, see
   [Blocking queues]() below
-* BREAKING: `RedisStorage(redis_connection, prefix)`: arguments swapped, and `prefix` has a default. Storages and
-  queues with equal connection data share one client, so one connection pool
+* BREAKING: `RedisConnection` removed: `RedisStorage`, `RedisQueue`, `RedisQueueRepository` and
+  `redis_channel_repository_builder` take a `redis.Redis` client, so connection details (credentials, TLS, pool,
+  timeouts) are up to the application. The client must not decode responses
 * BREAKING: keys layout changed: data persisted by 2.x is not readable by 3.x
 * `RedisStorage` implements eric-sse 3 `KvStorage`: prefix searches match `*`, `?`, `[`, `]` literally and
   tolerate deletions while results are iterated
-* `RedisQueue` implements eric-sse 3 `Queue`: `pop()` returns immediately, `pop(timeout)` and `wait_pop()`
-  wait up to **timeout** seconds. When pickled, only its identity (connection data and queue id) is saved: messages
-  stay in Redis. Queues with equal connection data share one client, so one connection pool
-* `wait_pop()` runs BLPOP on an async client, without a thread: any number of streams can wait at once, each
-  holding a Redis connection while waiting. A message popped by a cancelled `wait_pop()` is put back at the head of
-  its queue
-* Added `RedisQueueRepository`: deleting a connection deletes its queued messages too, instead of leaving them in
-  Redis
+* `RedisQueue` implements eric-sse 3 `Queue`: `pop()` returns immediately, `pop(timeout)` waits up to
+  **timeout** seconds with BLPOP, without polling
+* Added `RedisQueueRepository`: it stores queue ids only, and gives loaded queues its client. Deleting a connection
+  deletes its queued messages too, instead of leaving them in Redis
 * Added integration tests running eric-sse contracts (channel repository, queue, channel, error handling) against a
   real Redis
 

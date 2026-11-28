@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; Eric Redis queues 3.0.0 documentation</title>
+    <title>Changelog &#8212; Eric Redis queues 3.1.1 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=6a41c08d"></script>
+    <script src="_static/documentation_options.js?v=2d67777c"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -131,7 +131,7 @@
   
   
   
-    <p class="title logo__title">Eric Redis queues 3.0.0 documentation</p>
+    <p class="title logo__title">Eric Redis queues 3.1.1 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -296,7 +296,9 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">3.0.0 (unreleased)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">3.1.1 (unreleased)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.1.0 (2026-11-25)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.0.0 (2026-11-22)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#blocking-queues">Blocking queues</a></li>
 </ul>
 </li>
@@ -314,7 +316,29 @@ document.write(`
   <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
 <section id="unreleased">
-<h2>3.0.0 (unreleased)<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<h2>3.1.1 (unreleased)<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Requires eric-sse 3.0.1</p></li>
+<li><p>The error handling contract runs with everything in Redis, as eric-sse 3.0.1 fixes laxertu/eric#53</p></li>
+</ul>
+</section>
+<section id="id1">
+<h2>3.1.0 (2026-11-25)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisStorage</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisQueueRepository</span></code> and <code class="docutils literal notranslate"><span class="pre">redis_channel_repository_builder</span></code> take
+a <code class="docutils literal notranslate"><span class="pre">RedisConnection</span></code> (host, port, db) instead of a <code class="docutils literal notranslate"><span class="pre">redis.Redis</span></code> client, and default to a local Redis, database 0.
+Credentials and TLS are not supported. Storages and queues with equal connection data share one client, so one
+connection pool</p></li>
+<li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisQueueRepository</span></code> stores queues pickled instead of their ids: queues persisted by 3.0.0 are not
+readable by 3.1.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code> can be pickled: only its identity (connection data and queue id) is saved, messages stay in Redis</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code> runs BLPOP on an async client instead of <code class="docutils literal notranslate"><span class="pre">pop()</span></code> in a worker thread: any number of streams can wait
+at once, each holding a Redis connection while waiting. A message popped by a cancelled <code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code> is put back
+at the head of its queue</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>3.0.0 (2026-11-22)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Requires eric-sse 3.0.0</p></li>
 <li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisConnectionRepository</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisSSEChannelRepository</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisListenerRepository</span></code>,
@@ -323,19 +347,16 @@ wires everything to Redis through eric-sse’s <code class="docutils literal not
 error handlers) before <code class="docutils literal notranslate"><span class="pre">build()</span></code></p></li>
 <li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">BlockingRedisQueue</span></code> and <code class="docutils literal notranslate"><span class="pre">RedisSSEChannelBlockingQueuesRepository</span></code> removed, see
 <a class="reference internal" href="#blocking-queues">Blocking queues</a> below</p></li>
-<li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisStorage(redis_connection,</span> <span class="pre">prefix)</span></code>: arguments swapped, and <code class="docutils literal notranslate"><span class="pre">prefix</span></code> has a default. Storages and
-queues with equal connection data share one client, so one connection pool</p></li>
+<li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisConnection</span></code> removed: <code class="docutils literal notranslate"><span class="pre">RedisStorage</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisQueueRepository</span></code> and
+<code class="docutils literal notranslate"><span class="pre">redis_channel_repository_builder</span></code> take a <code class="docutils literal notranslate"><span class="pre">redis.Redis</span></code> client, so connection details (credentials, TLS, pool,
+timeouts) are up to the application. The client must not decode responses</p></li>
 <li><p>BREAKING: keys layout changed: data persisted by 2.x is not readable by 3.x</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">RedisStorage</span></code> implements eric-sse 3 <code class="docutils literal notranslate"><span class="pre">KvStorage</span></code>: prefix searches match <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">?</span></code>, <code class="docutils literal notranslate"><span class="pre">[</span></code>, <code class="docutils literal notranslate"><span class="pre">]</span></code> literally and
 tolerate deletions while results are iterated</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code> implements eric-sse 3 <code class="docutils literal notranslate"><span class="pre">Queue</span></code>: <code class="docutils literal notranslate"><span class="pre">pop()</span></code> returns immediately, <code class="docutils literal notranslate"><span class="pre">pop(timeout)</span></code> and <code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code>
-wait up to <strong>timeout</strong> seconds. When pickled, only its identity (connection data and queue id) is saved: messages
-stay in Redis. Queues with equal connection data share one client, so one connection pool</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code> runs BLPOP on an async client, without a thread: any number of streams can wait at once, each
-holding a Redis connection while waiting. A message popped by a cancelled <code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code> is put back at the head of
-its queue</p></li>
-<li><p>Added <code class="docutils literal notranslate"><span class="pre">RedisQueueRepository</span></code>: deleting a connection deletes its queued messages too, instead of leaving them in
-Redis</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code> implements eric-sse 3 <code class="docutils literal notranslate"><span class="pre">Queue</span></code>: <code class="docutils literal notranslate"><span class="pre">pop()</span></code> returns immediately, <code class="docutils literal notranslate"><span class="pre">pop(timeout)</span></code> waits up to
+<strong>timeout</strong> seconds with BLPOP, without polling</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">RedisQueueRepository</span></code>: it stores queue ids only, and gives loaded queues its client. Deleting a connection
+deletes its queued messages too, instead of leaving them in Redis</p></li>
 <li><p>Added integration tests running eric-sse contracts (channel repository, queue, channel, error handling) against a
 real Redis</p></li>
 </ul>
@@ -427,7 +448,9 @@ and still gets the chance to stop.</p>
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">3.0.0 (unreleased)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">3.1.1 (unreleased)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.1.0 (2026-11-25)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.0.0 (2026-11-22)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#blocking-queues">Blocking queues</a></li>
 </ul>
 </li>

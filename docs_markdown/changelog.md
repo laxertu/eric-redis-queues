@@ -1,6 +1,10 @@
 # Changelog
 
-## 3.1.1 (unreleased)
+## 3.1.2 (2026-12-13)
+
+* Works with any eric-sse 3 release from 3.0.1, instead of 3.0.1 only
+
+## 3.1.1 (2026-11-28)
 
 * Requires eric-sse 3.0.1
 * The error handling contract runs with everything in Redis, as eric-sse 3.0.1 fixes laxertu/eric#53

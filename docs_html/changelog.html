@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; Eric Redis queues 3.1.1 documentation</title>
+    <title>Changelog &#8212; Eric Redis queues 3.1.2 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=2d67777c"></script>
+    <script src="_static/documentation_options.js?v=3a13f71a"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -131,7 +131,7 @@
   
   
   
-    <p class="title logo__title">Eric Redis queues 3.1.1 documentation</p>
+    <p class="title logo__title">Eric Redis queues 3.1.2 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -296,9 +296,10 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">3.1.1 (unreleased)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.1.0 (2026-11-25)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.0.0 (2026-11-22)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.1.2 (2026-12-13)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.1.1 (2026-11-28)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">3.1.0 (2026-11-25)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3.0.0 (2026-11-22)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#blocking-queues">Blocking queues</a></li>
 </ul>
 </li>
@@ -315,15 +316,21 @@ document.write(`
                   
   <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
-<section id="unreleased">
-<h2>3.1.1 (unreleased)<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h2>3.1.2 (2026-12-13)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Works with any eric-sse 3 release from 3.0.1, instead of 3.0.1 only</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>3.1.1 (2026-11-28)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Requires eric-sse 3.0.1</p></li>
 <li><p>The error handling contract runs with everything in Redis, as eric-sse 3.0.1 fixes laxertu/eric#53</p></li>
 </ul>
 </section>
-<section id="id1">
-<h2>3.1.0 (2026-11-25)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h2>3.1.0 (2026-11-25)<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisStorage</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisQueueRepository</span></code> and <code class="docutils literal notranslate"><span class="pre">redis_channel_repository_builder</span></code> take
 a <code class="docutils literal notranslate"><span class="pre">RedisConnection</span></code> (host, port, db) instead of a <code class="docutils literal notranslate"><span class="pre">redis.Redis</span></code> client, and default to a local Redis, database 0.
@@ -337,8 +344,8 @@ at once, each holding a Redis connection while waiting. A message popped by a ca
 at the head of its queue</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>3.0.0 (2026-11-22)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>3.0.0 (2026-11-22)<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Requires eric-sse 3.0.0</p></li>
 <li><p>BREAKING: <code class="docutils literal notranslate"><span class="pre">RedisConnectionRepository</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisSSEChannelRepository</span></code>, <code class="docutils literal notranslate"><span class="pre">RedisListenerRepository</span></code>,
@@ -448,9 +455,10 @@ and still gets the chance to stop.</p>
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">3.1.1 (unreleased)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.1.0 (2026-11-25)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.0.0 (2026-11-22)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.1.2 (2026-12-13)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.1.1 (2026-11-28)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">3.1.0 (2026-11-25)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3.0.0 (2026-11-22)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#blocking-queues">Blocking queues</a></li>
 </ul>
 </li>

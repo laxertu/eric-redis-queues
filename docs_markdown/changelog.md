@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.3 (2026-12-26)
+
+* Python 3.12, 3.13 and 3.14 support, tested in CI
+* Removed the `asyncio` dependency, an old copy of the standard library module, that was never the one used
+
 ## 3.1.2 (2026-12-13)
 
 * Works with any eric-sse 3 release from 3.0.1, instead of 3.0.1 only

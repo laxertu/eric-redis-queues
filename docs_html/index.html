@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Eric Redis queues documentation &#8212; Eric Redis queues 3.1.3 documentation</title>
+    <title>Eric Redis queues documentation &#8212; Eric Redis queues 3.2.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=81ef7507"></script>
+    <script src="_static/documentation_options.js?v=4884ad14"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
@@ -133,7 +133,7 @@
   
   
   
-    <p class="title logo__title">Eric Redis queues 3.1.3 documentation</p>
+    <p class="title logo__title">Eric Redis queues 3.2.0 documentation</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -302,20 +302,27 @@ document.write(`
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#module-eric_redis_queues">Reference</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.PREFIX_STORAGE"><code class="docutils literal notranslate"><span class="pre">PREFIX_STORAGE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.PREFIX_MESSAGES"><code class="docutils literal notranslate"><span class="pre">PREFIX_MESSAGES</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.TIMEOUT_SECONDS"><code class="docutils literal notranslate"><span class="pre">TIMEOUT_SECONDS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.MAX_ASYNC_PUSHES"><code class="docutils literal notranslate"><span class="pre">MAX_ASYNC_PUSHES</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisConnection"><code class="docutils literal notranslate"><span class="pre">RedisConnection</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisConnection.create_client"><code class="docutils literal notranslate"><span class="pre">create_client()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisConnection.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage"><code class="docutils literal notranslate"><span class="pre">RedisStorage</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.fetch_by_prefix"><code class="docutils literal notranslate"><span class="pre">fetch_by_prefix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.rebuild_index"><code class="docutils literal notranslate"><span class="pre">rebuild_index()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.upsert"><code class="docutils literal notranslate"><span class="pre">upsert()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.fetch_many"><code class="docutils literal notranslate"><span class="pre">fetch_many()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.fetch_one"><code class="docutils literal notranslate"><span class="pre">fetch_one()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.delete"><code class="docutils literal notranslate"><span class="pre">delete()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue"><code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.push_async"><code class="docutils literal notranslate"><span class="pre">push_async()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.push_to_many"><code class="docutils literal notranslate"><span class="pre">push_to_many()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.pop"><code class="docutils literal notranslate"><span class="pre">pop()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.wait_pop"><code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.purge"><code class="docutils literal notranslate"><span class="pre">purge()</span></code></a></li>
@@ -366,11 +373,34 @@ document.write(`
 <dd><p>Key prefix of <a class="reference internal" href="#eric_redis_queues.RedisQueue" title="eric_redis_queues.RedisQueue"><code class="xref py py-class docutils literal notranslate"><span class="pre">RedisQueue</span></code></a> message lists.</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="eric_redis_queues.TIMEOUT_SECONDS">
+<span class="sig-name descname"><span class="pre">TIMEOUT_SECONDS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#eric_redis_queues.TIMEOUT_SECONDS" title="Link to this definition">#</a></dt>
+<dd><p>How long to wait for an answer of Redis, except while waiting for a message.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="eric_redis_queues.MAX_ASYNC_PUSHES">
+<span class="sig-name descname"><span class="pre">MAX_ASYNC_PUSHES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">50</span></em><a class="headerlink" href="#eric_redis_queues.MAX_ASYNC_PUSHES" title="Link to this definition">#</a></dt>
+<dd><p>Connections used by <a class="reference internal" href="#eric_redis_queues.RedisQueue.push_async" title="eric_redis_queues.RedisQueue.push_async"><code class="xref py py-meth docutils literal notranslate"><span class="pre">RedisQueue.push_async()</span></code></a>, per event loop. Further pushes wait for a free one.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="eric_redis_queues.RedisConnection">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RedisConnection</span></span><a class="headerlink" href="#eric_redis_queues.RedisConnection" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>RedisConnection(host: str = ‘127.0.0.1’, port: int = 6379, db: int = 0)</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="eric_redis_queues.RedisConnection.create_client">
+<span class="sig-name descname"><span class="pre">create_client</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisConnection.create_client" title="Link to this definition">#</a></dt>
+<dd><p>A client without timeouts, as it can be used to wait for messages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Redis</em></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="eric_redis_queues.RedisConnection.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'127.0.0.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6379</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisConnection.__init__" title="Link to this definition">#</a></dt>
@@ -395,6 +425,9 @@ document.write(`
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RedisStorage</span></span><a class="headerlink" href="#eric_redis_queues.RedisStorage" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://laxertu.github.io/eric/reference/persistence.html#eric_sse.repository.KvStorage" title="(in eric-sse)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KvStorage</span></code></a></p>
 <p><a class="reference external" href="https://laxertu.github.io/eric/reference/persistence.html#eric_sse.repository.KvStorage" title="(in eric-sse)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KvStorage</span></code></a> backed by Redis. Values are pickled.</p>
+<p>Its keys are also kept in a sorted set, the index, so that searching by prefix doesn’t walk the whole database. It is
+built the first time it is needed. Versions before 3.2 don’t update it: don’t use them at the same time on the
+same database, see <a class="reference internal" href="#eric_redis_queues.RedisStorage.rebuild_index" title="eric_redis_queues.RedisStorage.rebuild_index"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rebuild_index()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -432,6 +465,18 @@ document.write(`
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="eric_redis_queues.RedisStorage.rebuild_index">
+<span class="sig-name descname"><span class="pre">rebuild_index</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisStorage.rebuild_index" title="Link to this definition">#</a></dt>
+<dd><p>Builds the index again. Needed after going back to a version before 3.2, that doesn’t update it, and then
+upgrading again.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="eric_redis_queues.RedisStorage.upsert">
 <span class="sig-name descname"><span class="pre">upsert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisStorage.upsert" title="Link to this definition">#</a></dt>
 <dd><p>Updates or inserts a value given its corresponding key</p>
@@ -441,6 +486,22 @@ document.write(`
 <li><p><strong>key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
 <li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>)</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="eric_redis_queues.RedisStorage.fetch_many">
+<span class="sig-name descname"><span class="pre">fetch_many</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keys</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisStorage.fetch_many" title="Link to this definition">#</a></dt>
+<dd><p>Values of the given keys, by key. Missing keys are left out.</p>
+<p>The default implementation calls <a class="reference internal" href="#eric_redis_queues.RedisStorage.fetch_one" title="eric_redis_queues.RedisStorage.fetch_one"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fetch_one()</span></code></a> for each key. Override it if the backend can read many keys in
+one call: loading a channel reads all its listeners and queues through it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>keys</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -479,8 +540,10 @@ document.write(`
 <p>Durable queue keeping pickled messages in a Redis list. Pickling it saves only its connection data and id.</p>
 <p><a class="reference internal" href="#eric_redis_queues.RedisQueue.pop" title="eric_redis_queues.RedisQueue.pop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pop()</span></code></a> without timeout returns immediately, with a timeout it waits with
 <a class="reference external" href="https://redis.io/docs/latest/commands/blpop/">BLPOP</a>. <a class="reference internal" href="#eric_redis_queues.RedisQueue.wait_pop" title="eric_redis_queues.RedisQueue.wait_pop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">wait_pop()</span></code></a> runs BLPOP on an async client, so it
-holds no thread, but holds a Redis connection while waiting. Queues with equal connection data share one client
-per event loop.</p>
+holds no thread, but holds a Redis connection while waiting. Queues with equal connection data share their clients.</p>
+<p>When a push fails with a timeout or a lost connection, the message may have been delivered or not. It is never sent
+again automatically, because it could be delivered twice.</p>
+<p>A subclass that redefines <code class="xref py py-meth docutils literal notranslate"><span class="pre">push()</span></code> must redefine <a class="reference internal" href="#eric_redis_queues.RedisQueue.push_async" title="eric_redis_queues.RedisQueue.push_async"><code class="xref py py-meth docutils literal notranslate"><span class="pre">push_async()</span></code></a> and <a class="reference internal" href="#eric_redis_queues.RedisQueue.push_to_many" title="eric_redis_queues.RedisQueue.push_to_many"><code class="xref py py-meth docutils literal notranslate"><span class="pre">push_to_many()</span></code></a> too.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -498,6 +561,38 @@ per event loop.</p>
 <li><p><strong>redis_connection</strong> (<a class="reference internal" href="#eric_redis_queues.RedisConnection" title="eric_redis_queues.RedisConnection"><em>RedisConnection</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>queue_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="eric_redis_queues.RedisQueue.push_async">
+<em class="property"><span class="pre">async</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">push_async</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisQueue.push_async" title="Link to this definition">#</a></dt>
+<dd><p>Pushes a message without blocking the event loop.</p>
+<p>The default implementation runs <code class="xref py py-meth docutils literal notranslate"><span class="pre">push()</span></code> in a worker thread. Override it with a native async push when
+possible, as threads limit how many messages can be pushed at once. Subclasses inherit the override: if one of
+them redefines <code class="xref py py-meth docutils literal notranslate"><span class="pre">push()</span></code>, it must redefine this method too.</p>
+<p>If it is cancelled, the message may have been pushed or not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<a class="reference external" href="https://laxertu.github.io/eric/reference/entities.html#eric_sse.message.MessageContract" title="(in eric-sse)"><em>MessageContract</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="eric_redis_queues.RedisQueue.push_to_many">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">push_to_many</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pushes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#eric_redis_queues.RedisQueue.push_to_many" title="Link to this definition">#</a></dt>
+<dd><p>Pushes in one round trip per Redis. When its answer is lost, all the pushes to that Redis are reported as failed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pushes</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference internal" href="#eric_redis_queues.RedisQueue" title="eric_redis_queues.RedisQueue"><em>RedisQueue</em></a><em>, </em><a class="reference external" href="https://laxertu.github.io/eric/reference/entities.html#eric_sse.message.MessageContract" title="(in eric-sse)"><em>MessageContract</em></a><em>]</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)">Exception</a> | None]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -662,20 +757,27 @@ database 0.</p></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#module-eric_redis_queues">Reference</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.PREFIX_STORAGE"><code class="docutils literal notranslate"><span class="pre">PREFIX_STORAGE</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.PREFIX_MESSAGES"><code class="docutils literal notranslate"><span class="pre">PREFIX_MESSAGES</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.TIMEOUT_SECONDS"><code class="docutils literal notranslate"><span class="pre">TIMEOUT_SECONDS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.MAX_ASYNC_PUSHES"><code class="docutils literal notranslate"><span class="pre">MAX_ASYNC_PUSHES</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisConnection"><code class="docutils literal notranslate"><span class="pre">RedisConnection</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisConnection.create_client"><code class="docutils literal notranslate"><span class="pre">create_client()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisConnection.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage"><code class="docutils literal notranslate"><span class="pre">RedisStorage</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.fetch_by_prefix"><code class="docutils literal notranslate"><span class="pre">fetch_by_prefix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.rebuild_index"><code class="docutils literal notranslate"><span class="pre">rebuild_index()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.upsert"><code class="docutils literal notranslate"><span class="pre">upsert()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.fetch_many"><code class="docutils literal notranslate"><span class="pre">fetch_many()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.fetch_one"><code class="docutils literal notranslate"><span class="pre">fetch_one()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisStorage.delete"><code class="docutils literal notranslate"><span class="pre">delete()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue"><code class="docutils literal notranslate"><span class="pre">RedisQueue</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.push_async"><code class="docutils literal notranslate"><span class="pre">push_async()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.push_to_many"><code class="docutils literal notranslate"><span class="pre">push_to_many()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.pop"><code class="docutils literal notranslate"><span class="pre">pop()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.wait_pop"><code class="docutils literal notranslate"><span class="pre">wait_pop()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eric_redis_queues.RedisQueue.purge"><code class="docutils literal notranslate"><span class="pre">purge()</span></code></a></li>

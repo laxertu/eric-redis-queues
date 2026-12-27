@@ -14,13 +14,6 @@ Messages, listeners and channel data are stored as pickled Python objects.
 - Shared clients live in module-level caches: never closed, timeouts, pool size and retries not configurable.
 - Alternative: queues store only their id; the repository or builder owns the clients and gives them to loaded queues.
 
-## 3. Lookups scan the whole database
-
-`RedisStorage.fetch_by_prefix` uses SCAN, which walks every key of the database. Loading N channels means N full scans
-(one per channel's connections). Slow with a big database, or one shared with other data.
-
-- Alternative: a Redis set or hash per namespace as an index.
-
 ## Also: put-back after a cancelled wait
 
 It protects only a narrow window: a message can still be lost after it's popped, e.g. while sent to a browser that

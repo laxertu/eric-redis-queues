@@ -19,11 +19,26 @@ Default key prefix of [`RedisStorage`](#eric_redis_queues.RedisStorage).
 
 Key prefix of [`RedisQueue`](#eric_redis_queues.RedisQueue) message lists.
 
+### TIMEOUT_SECONDS *= 5*
+
+How long to wait for an answer of Redis, except while waiting for a message.
+
+### MAX_ASYNC_PUSHES *= 50*
+
+Connections used by [`RedisQueue.push_async()`](#eric_redis_queues.RedisQueue.push_async), per event loop. Further pushes wait for a free one.
+
 ### *class* RedisConnection
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 RedisConnection(host: str = ‘127.0.0.1’, port: int = 6379, db: int = 0)
+
+#### create_client()
+
+A client without timeouts, as it can be used to wait for messages.
+
+* **Return type:**
+  *Redis*
 
 #### \_\_init_\_(host='127.0.0.1', port=6379, db=0)
 
@@ -39,6 +54,10 @@ RedisConnection(host: str = ‘127.0.0.1’, port: int = 6379, db: int = 0)
 Bases: [`KvStorage`](https://laxertu.github.io/eric/reference/persistence.html#eric_sse.repository.KvStorage)
 
 [`KvStorage`](https://laxertu.github.io/eric/reference/persistence.html#eric_sse.repository.KvStorage) backed by Redis. Values are pickled.
+
+Its keys are also kept in a sorted set, the index, so that searching by prefix doesn’t walk the whole database. It is
+built the first time it is needed. Versions before 3.2 don’t update it: don’t use them at the same time on the
+same database, see [`rebuild_index()`](#eric_redis_queues.RedisStorage.rebuild_index).
 
 * **Parameters:**
   * **redis_connection** – Defaults to a local Redis, database 0. Shares the client of queues with equal connection data.
@@ -61,6 +80,14 @@ Implementations must tolerate deletions of fetched keys while the result is bein
 * **Return type:**
   [*Iterable*](https://docs.python.org/3/library/typing.html#typing.Iterable)[[*Any*](https://docs.python.org/3/library/typing.html#typing.Any)]
 
+#### rebuild_index()
+
+Builds the index again. Needed after going back to a version before 3.2, that doesn’t update it, and then
+upgrading again.
+
+* **Return type:**
+  None
+
 #### upsert(key, value)
 
 Updates or inserts a value given its corresponding key
@@ -68,6 +95,18 @@ Updates or inserts a value given its corresponding key
 * **Parameters:**
   * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str))
   * **value** ([*Any*](https://docs.python.org/3/library/typing.html#typing.Any))
+
+#### fetch_many(keys)
+
+Values of the given keys, by key. Missing keys are left out.
+
+The default implementation calls [`fetch_one()`](#eric_redis_queues.RedisStorage.fetch_one) for each key. Override it if the backend can read many keys in
+one call: loading a channel reads all its listeners and queues through it.
+
+* **Parameters:**
+  **keys** ([*Iterable*](https://docs.python.org/3/library/typing.html#typing.Iterable) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*)
+* **Return type:**
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 #### fetch_one(key)
 
@@ -93,8 +132,12 @@ Durable queue keeping pickled messages in a Redis list. Pickling it saves only i
 
 [`pop()`](#eric_redis_queues.RedisQueue.pop) without timeout returns immediately, with a timeout it waits with
 [BLPOP](https://redis.io/docs/latest/commands/blpop/). [`wait_pop()`](#eric_redis_queues.RedisQueue.wait_pop) runs BLPOP on an async client, so it
-holds no thread, but holds a Redis connection while waiting. Queues with equal connection data share one client
-per event loop.
+holds no thread, but holds a Redis connection while waiting. Queues with equal connection data share their clients.
+
+When a push fails with a timeout or a lost connection, the message may have been delivered or not. It is never sent
+again automatically, because it could be delivered twice.
+
+A subclass that redefines `push()` must redefine [`push_async()`](#eric_redis_queues.RedisQueue.push_async) and [`push_to_many()`](#eric_redis_queues.RedisQueue.push_to_many) too.
 
 * **Parameters:**
   * **redis_connection** – Defaults to a local Redis, database 0.
@@ -105,6 +148,30 @@ per event loop.
 * **Parameters:**
   * **redis_connection** ([*RedisConnection*](#eric_redis_queues.RedisConnection) *|* *None*)
   * **queue_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*)
+
+#### *async* push_async(message)
+
+Pushes a message without blocking the event loop.
+
+The default implementation runs `push()` in a worker thread. Override it with a native async push when
+possible, as threads limit how many messages can be pushed at once. Subclasses inherit the override: if one of
+them redefines `push()`, it must redefine this method too.
+
+If it is cancelled, the message may have been pushed or not.
+
+* **Parameters:**
+  **message** ([*MessageContract*](https://laxertu.github.io/eric/reference/entities.html#eric_sse.message.MessageContract))
+* **Return type:**
+  None
+
+#### *classmethod* push_to_many(pushes)
+
+Pushes in one round trip per Redis. When its answer is lost, all the pushes to that Redis are reported as failed.
+
+* **Parameters:**
+  **pushes** ([*Sequence*](https://docs.python.org/3/library/typing.html#typing.Sequence) *[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*RedisQueue*](#eric_redis_queues.RedisQueue) *,* [*MessageContract*](https://laxertu.github.io/eric/reference/entities.html#eric_sse.message.MessageContract) *]* *]*)
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Exception](https://docs.python.org/3/builtins/exceptions.html#Exception) | None]
 
 #### pop(timeout=0)
 

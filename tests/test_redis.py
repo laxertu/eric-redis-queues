@@ -8,7 +8,7 @@ from eric_sse.prefabs import SSEChannel
 
 from eric_redis_queues import RedisQueue, RedisStorage
 from eric_redis_queues.repository import RedisQueueRepository, redis_channel_repository_builder
-from tests.redis_fixture import REDIS_CLIENT, REDIS_CONNECTION, RedisFixture
+from tests.redis_fixture import REDIS_CLIENT, REDIS_CONNECTION, RedisFixture, count_connections
 
 
 class RedisQueueTestCase(RedisFixture, TestCase):
@@ -30,10 +30,13 @@ class RedisQueueTestCase(RedisFixture, TestCase):
         self.assertEqual((queue.queue_id, queue.redis_connection), (unpickled.queue_id, unpickled.redis_connection))
         self.assertEqual('test', unpickled.pop().type)
 
-    def test_queues_with_the_same_connection_share_a_client(self):
-        first, second = RedisQueue(REDIS_CONNECTION), RedisQueue(REDIS_CONNECTION)
+    def test_queues_with_the_same_connection_share_connections(self):
+        before = count_connections()
 
-        self.assertIs(first._RedisQueue__client, second._RedisQueue__client)
+        for _ in range(20):
+            RedisQueue(REDIS_CONNECTION).push(Message(msg_type='test'))
+
+        self.assertLessEqual(count_connections() - before, 1)
 
     def test_purge_deletes_messages(self):
         queue = RedisQueue(REDIS_CONNECTION)
@@ -112,4 +115,5 @@ class RedisRepositoryTestCase(RedisFixture, TestCase):
         repository.delete(channel.id)
 
         client = REDIS_CLIENT
-        self.assertEqual([], list(client.scan_iter(match='eric-redis-queues:*')))
+        # Only the mark that the index is complete is left
+        self.assertEqual([b'eric-redis-queues:index-built:eric-redis-queues:kv:'], list(client.scan_iter(match='eric-redis-queues:*')))

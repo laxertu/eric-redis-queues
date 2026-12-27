@@ -20,6 +20,12 @@ repository = redis_channel_repository_builder(SSEChannel, redis_connection).buil
 The returned builder is an eric-sse `ChannelRepositoryBuilder`, so it can be further configured (listeners, error
 handlers) before `build()`.
 
+*Upgrading to 3.2*
+
+Stop all the servers that share a Redis, upgrade them, and start them again. A 3.2 server doesn't see the listeners that
+an older one creates meanwhile, and their messages are lost without an error. See the
+[changelog](docs/source/changelog.rst).
+
 *Migrating from 2.x*
 
 * `RedisConnectionRepository`, `RedisSSEChannelRepository`, `RedisListenerRepository` and the connection factories

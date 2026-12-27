@@ -1,6 +1,27 @@
 Changelog
 =========
 
+3.2.0 (2026-12-27)
+------------------
+
+.. warning::
+   **Stop all the servers that share a Redis, upgrade them, and start them again.** Listeners and channels created by an
+   older version while a 3.2 server is running are not seen by the 3.2 one: their messages are lost without an error.
+
+   If you go back to an older version, and later upgrade again, call
+   :meth:`RedisStorage.rebuild_index() <eric_redis_queues.RedisStorage.rebuild_index>` once.
+
+* Requires eric-sse 3.2
+* Loading channels no longer walks the whole database, only its own keys: they are kept in an index, built the first
+  time it is needed. Data stored by 3.1 is kept
+* A broadcast makes one round trip, instead of one per listener. Loading a channel makes 5, whatever its listeners
+* ``RedisQueue.push_async()``, used by ``dispatch_async()`` of channels, needs no threads
+* Commands fail with a ``RepositoryError`` if Redis doesn't answer in 5 seconds. They waited forever before. Waiting for
+  messages has no limit, as before
+* Pushes are no longer retried. After a lost answer the message may have been delivered, and it was sent again
+* Writing a channel, a connection, a listener or a queue takes about twice as long in Redis, as it updates the index too,
+  but no more round trips. Messages are not affected
+
 3.1.3 (2026-12-26)
 ------------------
 

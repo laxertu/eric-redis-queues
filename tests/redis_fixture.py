@@ -29,6 +29,11 @@ def clean_redis() -> None:
         REDIS_CLIENT.delete(*keys)
 
 
+def count_connections() -> int:
+    """Connections to the database of the tests, as others may be using the same Redis."""
+    return sum(client['db'] == str(REDIS_CONNECTION.db) for client in REDIS_CLIENT.client_list())
+
+
 class RedisFixture:
     """Mixin cleaning this library's keys before each test."""
 

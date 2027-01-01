@@ -210,14 +210,14 @@ files = [
 
 [[package]]
 name = "eric-sse"
-version = "3.2.0"
+version = "4.0.0"
 description = "A lightweight message dispatcher based on SSE protocol data transfer objects format"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "eric_sse-3.2.0-py3-none-any.whl", hash = "sha256:979c1b02ea100acce6dbe8a8614f0452504c7db6183ecdcd59dfe0c7a5b36b37"},
-    {file = "eric_sse-3.2.0.tar.gz", hash = "sha256:63be009e7320d5bc5c16a1c0bd03d67b0afd1396b4f585dc0e2e1566d15a55d6"},
+    {file = "eric_sse-4.0.0-py3-none-any.whl", hash = "sha256:983bcec76c3d2a322cd662e19fb2c5952bf1b7bd1355cba56eb8c77ea3bd9a82"},
+    {file = "eric_sse-4.0.0.tar.gz", hash = "sha256:77c8f5a26bf4198c22c455838fcfbf0e6c195889cc2fa33a5390a530f3c95368"},
 ]
 
 [[package]]
@@ -794,4 +794,4 @@ zstd = ["zstandard (>=0.18.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10"
-content-hash = "6242a29b32a72790a69efbfc96e2124bbffb43dedb119f3de6d7bb918fc0c698"
+content-hash = "f0454a3c898108086a5f9eda8e6708490d927b7c517c8be81e1fe1505a647c63"

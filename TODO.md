@@ -2,7 +2,7 @@
 
 ## Connections per waiting stream
 
-Each waiting `wait_pop()` holds a Redis connection (BLPOP). If that becomes a limit (`maxclients`, 10000 by default),
+Each pop that waits for messages holds a Redis connection (BLPOP). If that becomes a limit (`maxclients`, 10000 by default),
 consider Pub/Sub wake-ups (one connection per process, tried on branch history of #12). Measure first with the
 planned eric-api Locust scenarios.
 
@@ -12,7 +12,7 @@ planned eric-api Locust scenarios.
 a Redis requiring a password or TLS. Add fields (e.g. username, password, ssl) if needed. Keep in mind that queues are
 pickled with their `RedisConnection`, so a password would be stored in Redis.
 
-## Found while making it async (3.2.0)
+## Found while making it async (3.2.0 and 4.0.0)
 
 Bugs and risks:
 
@@ -20,16 +20,19 @@ Bugs and risks:
   are not seen, without an error. Only the docs warn about it.
 - **Messages pushed to a deleted queue stay in Redis forever**, in a list that nobody reads or deletes. It happens when a
   process dispatches to a connection that another one deleted. An expiry time on the lists would limit it.
-- **Waiting for messages has no timeout**: if Redis hangs without closing the connection, `wait_pop()` waits until it is
-  back, whatever its own timeout. *(read only)*
+- **Deleting a channel whose queues are `ReliableQueue` leaves messages in Redis**, both the waiting ones and those in
+  flight: `RedisQueueRepository` only creates and deletes plain `RedisQueue`.
+- **A message is lost if the connection is cut, or the event loop shuts down, between BLPOP and its answer.** Moving it to
+  another list in the same command (LMOVE, BLMOVE) would avoid it, if something puts back the messages left there.
+- **Cancelled calls take longer to end if Redis is down**, as their retries go on: up to 14 seconds, in theory.
 
 Performance:
 
-- **`push_async` costs more CPU than `push`**: with a local Redis, eric-api dispatches are about 8% slower than when it called
-  `push` on the event loop. Profile the async client and its connection pool first.
-- **Deleting a queue takes 3 round trips**, as `RedisQueueRepository.delete` loads it to know the key of its messages. With
-  them, deleting a connection takes 5. See `persist()` and `delete()` in eric's `TODO.md`.
+- **A cancelled pop takes up to a second to end**, as it waits for the running BLPOP. `CLIENT UNBLOCK`, from another
+  connection, would end it at once.
+- **A new `RedisStorage` prefix walks the whole database once**, to build its index. Don't use a prefix per queue, e.g. for
+  the messages in flight of a `ReliableQueue`: share a `RedisStorage`, with a `PrefixedStorage` for each queue.
 
 Pending:
 
-- `TIMEOUT_SECONDS` and `MAX_ASYNC_PUSHES` are constants: make them configurable if somebody needs it.
+- `TIMEOUT_SECONDS`, `WAIT_SLICE_SECONDS` and `MAX_CONNECTIONS` are constants: make them configurable if somebody needs it.

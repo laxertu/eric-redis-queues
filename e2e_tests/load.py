@@ -3,6 +3,7 @@ Producer side of a two-process check: persists a channel with one connection, th
 
 Usage: python -m e2e_tests.load, then run the printed command.
 """
+import asyncio
 import os
 
 from eric_sse.message import Message, SignedMessage
@@ -21,19 +22,19 @@ def build_repository():
     return redis_channel_repository_builder(SSEChannel, redis_connection).build()
 
 
-def load() -> str:
+async def load() -> str:
     repository = build_repository()
     channel = repository.create({})
     connection = channel.add_connection()
-    repository.persist(channel)
+    await repository.persist(channel)
 
     # Queues write messages to Redis themselves: no persist needed after dispatching
-    channel.broadcast(SignedMessage(sender_id='admin', msg_type='test', msg_payload='hi there'))
-    channel.broadcast(Message(msg_type='test2', msg_payload={'a': 1}, msg_id='msg_id0001'))
-    channel.broadcast(Message(msg_type='testsimple', msg_payload='hi, simple'))
+    await channel.broadcast(SignedMessage(sender_id='admin', msg_type='test', msg_payload='hi there'))
+    await channel.broadcast(Message(msg_type='test2', msg_payload={'a': 1}, msg_id='msg_id0001'))
+    await channel.broadcast(Message(msg_type='testsimple', msg_payload='hi, simple'))
 
     return f'python -m e2e_tests.run {channel.id} {connection.id}'
 
 
 if __name__ == '__main__':
-    print(load())
+    print(asyncio.run(load()))

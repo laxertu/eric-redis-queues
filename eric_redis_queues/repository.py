@@ -1,9 +1,10 @@
+from typing import Iterable
+
 from eric_sse.builder import ChannelRepositoryBuilder
-from eric_sse.exception import ItemNotFound
 from eric_sse.interfaces import C
 from eric_sse.repository import KvQueueRepository, KvStorage, PrefixedStorage
 
-from eric_redis_queues import RedisConnection, RedisQueue, RedisStorage
+from eric_redis_queues import RedisConnection, RedisQueue, RedisStorage, _purge
 
 __all__ = ['RedisQueueRepository', 'redis_channel_repository_builder']
 
@@ -21,14 +22,22 @@ class RedisQueueRepository(KvQueueRepository[RedisQueue]):
 
     def __init__(self, redis_connection: RedisConnection, storage: KvStorage):
         super().__init__(storage, queue_factory=lambda: RedisQueue(redis_connection))
+        self.__storage = storage
 
-    def delete(self, connection_id: str):
-        try:
-            queue = self.load(connection_id)
-        except ItemNotFound:
-            return
-        queue.purge()
-        super().delete(connection_id)
+    async def delete(self, connection_id: str):
+        await self.__delete([connection_id])
+
+    async def delete_many(self, connection_ids: Iterable[str]):
+        """Takes the same number of calls for any number of queues, if they are in the same Redis."""
+        if type(self).delete is not RedisQueueRepository.delete:
+            return await super().delete_many(connection_ids)  # A subclass changes how they are deleted
+        await self.__delete(list(connection_ids))
+
+    async def __delete(self, connection_ids: list[str]):
+        queues = await self.load_many(connection_ids)
+        # Messages first: if this is interrupted, repeating it still finds them
+        await _purge(queues.values())
+        await self.__storage.delete_many(connection_ids)
 
 
 def redis_channel_repository_builder(
